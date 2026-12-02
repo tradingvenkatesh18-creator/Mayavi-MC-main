@@ -1155,43 +1155,43 @@ export default function AdminDashboard({ onExit }: AdminDashboardProps) {
       )}
 
       {/* TOP DIRECTORIAL HEADER - #22 Liquid Glass */}
-      <header className="sticky top-0 z-40 bg-[#0B0814]/85 backdrop-blur-2xl border-b border-amber-400/25 px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow-[0_4px_30px_rgba(0,0,0,0.7)] relative">
-        <div className="flex items-center space-x-3.5">
+      <header className="sticky top-0 z-40 bg-[#0B0814]/90 backdrop-blur-2xl border-b border-amber-400/25 px-3.5 py-3 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 shadow-[0_4px_30px_rgba(0,0,0,0.7)] relative">
+        <div className="flex items-center space-x-3 min-w-0">
           <img 
             src="/official-mayavi-logo.png" 
             alt="Mayavi Media Creations" 
-            className="h-11 w-auto object-contain drop-shadow-[0_0_20px_rgba(234,179,8,0.5)] hover:scale-105 transition-transform shrink-0" 
+            className="h-9 sm:h-11 w-auto object-contain drop-shadow-[0_0_20px_rgba(234,179,8,0.5)] hover:scale-105 transition-transform shrink-0" 
           />
-          <div className="border-l border-amber-400/30 pl-3.5 leading-tight">
-            <div className="flex items-center space-x-2">
-              <span className="font-serif italic text-xl text-white font-normal tracking-tight">Mayavi Master Deck</span>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-xs tracking-widest uppercase shadow-[0_0_10px_rgba(16,185,129,0.2)]">
+          <div className="border-l border-amber-400/30 pl-3 leading-tight min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="font-serif italic text-lg sm:text-xl text-white font-normal tracking-tight whitespace-nowrap">Mayavi Master Deck</span>
+              <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-xs tracking-wider uppercase shadow-[0_0_10px_rgba(16,185,129,0.2)] whitespace-nowrap">
                 DIRECTOR CONTROL
               </span>
               {supabaseConfig.isConfigured ? (
-                <span className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-xs tracking-widest uppercase shadow-[0_0_10px_rgba(16,185,129,0.2)]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>SUPABASE CLOUD LIVE</span>
+                <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[11px] sm:text-xs tracking-wider uppercase shadow-[0_0_10px_rgba(16,185,129,0.2)] whitespace-nowrap">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                  <span>CLOUD LIVE</span>
                 </span>
               ) : (
                 <button
                   type="button"
                   onClick={() => setActiveTab('security')}
-                  className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 font-mono text-xs tracking-widest uppercase hover:bg-amber-500/30 transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 font-mono text-[11px] sm:text-xs tracking-wider uppercase hover:bg-amber-500/30 transition-all cursor-pointer whitespace-nowrap"
                   title="Click to connect Supabase Cloud Database"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                  <span>CONNECT CLOUD DB</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                  <span>CONNECT DB</span>
                 </button>
               )}
               {isCloudSyncing && (
-                <span className="flex items-center space-x-1 text-xs font-mono text-[#EAB308] animate-pulse">
-                  <RefreshCw size={9} className="animate-spin" />
+                <span className="inline-flex items-center space-x-1 text-xs font-mono text-[#EAB308] animate-pulse whitespace-nowrap">
+                  <RefreshCw size={10} className="animate-spin" />
                   <span>SYNCING...</span>
                 </span>
               )}
             </div>
-            <p className="font-mono text-xs text-white/60 tracking-wider flex items-center gap-2 mt-1">
+            <p className="hidden sm:flex font-mono text-xs text-white/60 tracking-wider items-center gap-2 mt-1">
               <span className="text-amber-400/80 font-semibold">ARRI CALIBRATED REPOSITORY</span>
               <span className="text-white/20">|</span>
               <span className="text-white/60">24 FPS // LOG-C</span>
@@ -1200,11 +1200,11 @@ export default function AdminDashboard({ onExit }: AdminDashboardProps) {
         </div>
 
         {/* Global Action Controls */}
-        <div className="flex items-center flex-wrap gap-2.5">
+        <div className="flex items-center flex-wrap gap-2 w-full sm:w-auto justify-between sm:justify-end">
           <button
             type="button"
             onClick={handleSaveAllCMS}
-            className={`flex items-center space-x-1.5 px-5 py-2.5 rounded-xl font-mono text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shadow-lg ${
+            className={`flex items-center justify-center space-x-1.5 px-4 sm:px-5 py-2.5 min-h-[40px] rounded-xl font-mono text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shadow-lg flex-1 sm:flex-none whitespace-nowrap ${
               globalSaved
                 ? 'bg-emerald-500 text-black shadow-[0_0_25px_rgba(16,185,129,0.6)]'
                 : 'bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-black shadow-[0_0_25px_rgba(234,179,8,0.4)] hover:shadow-[0_0_35px_rgba(234,179,8,0.6)] hover:scale-105'
@@ -1213,57 +1213,62 @@ export default function AdminDashboard({ onExit }: AdminDashboardProps) {
             {globalSaved ? (
               <>
                 <Check size={14} />
-                <span>SAVED TO SITE ✓</span>
+                <span>SAVED ✓</span>
               </>
             ) : (
               <>
                 <Save size={14} />
-                <span>SAVE ALL CHANGES</span>
+                <span>SAVE ALL</span>
               </>
             )}
           </button>
 
-          <button
-            onClick={onExit}
-            className="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-amber-400/40 text-white/80 hover:text-white text-xs font-mono tracking-wider transition-all cursor-pointer shadow-sm"
-          >
-            <ExternalLink size={13} />
-            <span>View Live Site</span>
-          </button>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              onClick={onExit}
+              className="flex items-center space-x-1.5 px-3 sm:px-4 py-2 min-h-[40px] rounded-xl bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-amber-400/40 text-white/80 hover:text-white text-xs font-mono tracking-wider transition-all cursor-pointer shadow-sm whitespace-nowrap"
+            >
+              <ExternalLink size={14} />
+              <span className="hidden sm:inline">View Live Site</span>
+              <span className="sm:hidden">Site</span>
+            </button>
 
-          <button
-            onClick={handleExportJSON}
-            title="Download JSON Backup"
-            className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-amber-400/40 text-white/70 hover:text-[#EAB308] text-xs font-mono tracking-wider transition-all cursor-pointer shadow-sm"
-          >
-            <Download size={13} />
-            <span className="hidden sm:inline">Export Backup</span>
-          </button>
+            <button
+              onClick={handleExportJSON}
+              title="Download JSON Backup"
+              aria-label="Download JSON Backup"
+              className="flex items-center justify-center space-x-1.5 px-3 sm:px-3.5 py-2 min-h-[40px] min-w-[40px] rounded-xl bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-amber-400/40 text-white/70 hover:text-[#EAB308] text-xs font-mono tracking-wider transition-all cursor-pointer shadow-sm"
+            >
+              <Download size={14} />
+              <span className="hidden sm:inline">Export Backup</span>
+            </button>
 
-          <label
-            title="Restore from JSON"
-            className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-amber-400/40 text-white/70 hover:text-white text-xs font-mono tracking-wider transition-all cursor-pointer shadow-sm"
-          >
-            <Upload size={13} />
-            <span className="hidden sm:inline">Import JSON</span>
-            <input type="file" accept=".json" onChange={handleImportJSON} className="hidden" />
-          </label>
+            <label
+              title="Restore from JSON"
+              aria-label="Restore from JSON"
+              className="flex items-center justify-center space-x-1.5 px-3 sm:px-3.5 py-2 min-h-[40px] min-w-[40px] rounded-xl bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-amber-400/40 text-white/70 hover:text-white text-xs font-mono tracking-wider transition-all cursor-pointer shadow-sm"
+            >
+              <Upload size={14} />
+              <span className="hidden sm:inline">Import JSON</span>
+              <input type="file" accept=".json" onChange={handleImportJSON} className="hidden" />
+            </label>
 
-          <button
-            onClick={handleLogout}
-            className="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-red-950/30 hover:bg-red-900/50 backdrop-blur-md border border-red-500/30 text-red-300 text-xs font-mono tracking-wider transition-all cursor-pointer shadow-sm"
-          >
-            <LogOut size={13} />
-            <span>Lock</span>
-          </button>
+            <button
+              onClick={handleLogout}
+              className="flex items-center justify-center space-x-1.5 px-3 sm:px-4 py-2 min-h-[40px] rounded-xl bg-red-950/30 hover:bg-red-900/50 backdrop-blur-md border border-red-500/30 text-red-300 text-xs font-mono tracking-wider transition-all cursor-pointer shadow-sm whitespace-nowrap"
+            >
+              <LogOut size={14} />
+              <span>Lock</span>
+            </button>
+          </div>
         </div>
       </header>
 
       {/* DASHBOARD BODY CONTAINER */}
-      <div className="flex-1 flex flex-col md:flex-row relative z-10">
+      <div className="flex-1 flex flex-col md:flex-row relative z-10 min-w-0">
         
         {/* LEFT TABBED NAVIGATION - #22 Liquid Glass Rail */}
-        <aside className="w-full md:w-72 bg-[#090712]/85 backdrop-blur-3xl border-r border-amber-400/20 p-4 flex md:flex-col gap-2 overflow-x-auto md:overflow-visible shrink-0 shadow-[4px_0_35px_rgba(0,0,0,0.7)]">
+        <aside className="w-full md:w-72 bg-[#090712]/85 backdrop-blur-3xl border-b md:border-b-0 md:border-r border-amber-400/20 p-2.5 sm:p-4 flex md:flex-col gap-2 overflow-x-auto no-scrollbar md:overflow-visible shrink-0 shadow-[4px_0_35px_rgba(0,0,0,0.7)]">
           <div className="hidden md:flex items-center justify-between px-3 py-2 mb-1 border-b border-white/[0.06]">
             <div className="font-mono text-xs text-[#EAB308] tracking-[0.3em] uppercase font-bold flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_#EAB308]" />
@@ -1294,7 +1299,7 @@ export default function AdminDashboard({ onExit }: AdminDashboardProps) {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`relative overflow-hidden flex items-center justify-between px-4 py-3.5 rounded-2xl text-left transition-all duration-300 backdrop-blur-xl group cursor-pointer whitespace-nowrap md:whitespace-normal ${
+                className={`relative overflow-hidden shrink-0 md:shrink flex items-center justify-between px-3.5 py-2.5 sm:px-4 sm:py-3.5 min-h-[44px] rounded-2xl text-left transition-all duration-300 backdrop-blur-xl group cursor-pointer whitespace-nowrap md:whitespace-normal ${
                   isActive
                     ? 'bg-gradient-to-r from-amber-500/25 via-amber-950/40 to-purple-950/20 border-2 border-amber-400 shadow-[0_0_25px_rgba(234,179,8,0.25),inset_0_1px_12px_rgba(234,179,8,0.15)] ring-1 ring-amber-400/50'
                     : 'bg-white/[0.025] hover:bg-gradient-to-r hover:from-white/[0.07] hover:to-white/[0.02] border border-white/[0.08] hover:border-amber-400/50 text-white/75 hover:text-white shadow-[0_2px_10px_rgba(0,0,0,0.3)] hover:shadow-[0_4px_20px_rgba(234,179,8,0.1)]'
@@ -1357,7 +1362,7 @@ export default function AdminDashboard({ onExit }: AdminDashboardProps) {
         </aside>
 
         {/* MAIN CONTENT AREA */}
-        <main className="flex-1 p-6 md:p-10 max-w-7xl mx-auto w-full overflow-y-auto">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 md:p-10 max-w-7xl mx-auto w-full overflow-y-auto overflow-x-hidden">
           
           {/* TAB 1: OVERVIEW */}
           {activeTab === 'overview' && (
@@ -1544,7 +1549,30 @@ export default function AdminDashboard({ onExit }: AdminDashboardProps) {
                   </button>
                 </div>
 
-                <div className="overflow-x-auto">
+                {/* Mobile Card View */}
+                <div className="md:hidden space-y-3">
+                  {cms.inquiries.slice(0, 3).map((inq) => (
+                    <div
+                      key={inq.id}
+                      onClick={() => setActiveTab('integrations')}
+                      className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2 cursor-pointer active:scale-[0.99] transition-all"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-white font-sans font-semibold text-sm truncate">{inq.name}</span>
+                        <span className="px-2.5 py-0.5 rounded text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 uppercase font-bold shrink-0">
+                          {inq.status}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                        <span className="text-[#EAB308]">{inq.category}</span>
+                        <span className="text-white/70">{inq.budget}</span>
+                      </div>
+                      <div className="text-xs font-mono text-white/40">{inq.date}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left font-mono text-xs">
                     <thead>
                       <tr className="border-b border-white/10 text-white/40 text-xs uppercase tracking-wider">
@@ -6024,7 +6052,30 @@ export default function AdminDashboard({ onExit }: AdminDashboardProps) {
                   </div>
                 </div>
 
-                <div className="overflow-x-auto">
+                {/* Mobile Card View */}
+                <div className="md:hidden space-y-3">
+                  {cms.inquiries.slice(0, 3).map((inq) => (
+                    <div
+                      key={inq.id}
+                      onClick={() => setActiveTab('integrations')}
+                      className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2 cursor-pointer active:scale-[0.99] transition-all"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-white font-sans font-semibold text-sm truncate">{inq.name}</span>
+                        <span className="px-2.5 py-0.5 rounded text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 uppercase font-bold shrink-0">
+                          {inq.status}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                        <span className="text-[#EAB308]">{inq.category}</span>
+                        <span className="text-white/70">{inq.budget}</span>
+                      </div>
+                      <div className="text-xs font-mono text-white/40">{inq.date}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left font-mono text-xs">
                     <thead>
                       <tr className="border-b border-white/10 text-white/40 text-xs uppercase tracking-wider">
@@ -6194,7 +6245,7 @@ export default function AdminDashboard({ onExit }: AdminDashboardProps) {
                     type="button"
                     onClick={handleSaveSupabaseConfig}
                     disabled={isTestingSupabase}
-                    className="px-5 py-2.5 rounded-xl bg-[#EAB308] hover:bg-amber-400 disabled:opacity-50 text-black font-mono text-xs font-bold tracking-wider uppercase flex items-center space-x-2 cursor-pointer transition-all shadow-md"
+                    className="w-full sm:w-auto justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-[#EAB308] hover:bg-amber-400 disabled:opacity-50 text-black font-mono text-xs font-bold tracking-wider uppercase flex items-center space-x-2 cursor-pointer transition-all shadow-md"
                   >
                     {isTestingSupabase ? (
                       <>
@@ -6213,7 +6264,7 @@ export default function AdminDashboard({ onExit }: AdminDashboardProps) {
                     type="button"
                     onClick={handlePushToCloud}
                     disabled={isPushingCloud || !supabaseConfig.isConfigured}
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 border border-white/10 text-white font-mono text-xs tracking-wider uppercase flex items-center space-x-2 cursor-pointer transition-all"
+                    className="w-full sm:w-auto justify-center min-h-[44px] px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 border border-white/10 text-white font-mono text-xs tracking-wider uppercase flex items-center space-x-2 cursor-pointer transition-all"
                   >
                     {isPushingCloud ? (
                       <>
@@ -6232,7 +6283,7 @@ export default function AdminDashboard({ onExit }: AdminDashboardProps) {
                     type="button"
                     onClick={handlePullFromCloud}
                     disabled={isPullingCloud || !supabaseConfig.isConfigured}
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 border border-white/10 text-white font-mono text-xs tracking-wider uppercase flex items-center space-x-2 cursor-pointer transition-all"
+                    className="w-full sm:w-auto justify-center min-h-[44px] px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 border border-white/10 text-white font-mono text-xs tracking-wider uppercase flex items-center space-x-2 cursor-pointer transition-all"
                   >
                     {isPullingCloud ? (
                       <>
@@ -6250,7 +6301,7 @@ export default function AdminDashboard({ onExit }: AdminDashboardProps) {
                   <button
                     type="button"
                     onClick={() => setShowSqlSchema(!showSqlSchema)}
-                    className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white font-mono text-xs tracking-wider uppercase flex items-center space-x-2 cursor-pointer transition-all ml-auto"
+                    className="w-full sm:w-auto justify-center min-h-[44px] px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white font-mono text-xs tracking-wider uppercase flex items-center space-x-2 cursor-pointer transition-all sm:ml-auto"
                   >
                     <Code size={13} className="text-amber-400" />
                     <span>{showSqlSchema ? 'HIDE SQL SCHEMA' : 'VIEW / COPY SQL SCHEMA'}</span>

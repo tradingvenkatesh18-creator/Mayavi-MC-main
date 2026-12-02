@@ -101,24 +101,26 @@ export default function AdminLogin({ onLoginSuccess, onExit }: AdminLoginProps) 
       </div>
 
       {/* #3 Futuristic HUD: Optical Viewfinder Corner Framing Lines */}
-      <div className="fixed top-5 left-5 w-6 h-6 border-t-2 border-l-2 border-amber-400/60 pointer-events-none z-50" />
-      <div className="fixed top-5 right-5 w-6 h-6 border-t-2 border-r-2 border-amber-400/60 pointer-events-none z-50" />
-      <div className="fixed bottom-5 left-5 w-6 h-6 border-b-2 border-l-2 border-amber-400/60 pointer-events-none z-50" />
-      <div className="fixed bottom-5 right-5 w-6 h-6 border-b-2 border-r-2 border-amber-400/60 pointer-events-none z-50" />
+      <div className="hidden sm:block fixed top-5 left-5 w-6 h-6 border-t-2 border-l-2 border-amber-400/60 pointer-events-none z-50" />
+      <div className="hidden sm:block fixed top-5 right-5 w-6 h-6 border-t-2 border-r-2 border-amber-400/60 pointer-events-none z-50" />
+      <div className="hidden sm:block fixed bottom-5 left-5 w-6 h-6 border-b-2 border-l-2 border-amber-400/60 pointer-events-none z-50" />
+      <div className="hidden sm:block fixed bottom-5 right-5 w-6 h-6 border-b-2 border-r-2 border-amber-400/60 pointer-events-none z-50" />
 
       {/* Top Bar Navigation */}
-      <div className="absolute top-8 left-8 right-8 flex items-center justify-between z-20">
+      <div className="absolute top-4 left-4 right-4 sm:top-8 sm:left-8 sm:right-8 flex items-center justify-between gap-2 z-20">
         <button
           onClick={onExit}
-          className="flex items-center space-x-2 text-white/60 hover:text-amber-400 transition-colors text-xs font-mono tracking-widest uppercase py-2 cursor-pointer group"
+          className="flex items-center space-x-1.5 sm:space-x-2 text-white/60 hover:text-amber-400 transition-colors text-xs font-mono tracking-wider sm:tracking-widest uppercase py-2.5 px-2 min-h-[44px] whitespace-nowrap shrink-0 cursor-pointer group"
         >
-          <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
-          <span>Exit to Public Site</span>
+          <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform shrink-0" />
+          <span className="sm:hidden">Exit</span>
+          <span className="hidden sm:inline">Exit to Public Site</span>
         </button>
 
-        <div className="flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-md border border-amber-400/30 font-mono text-xs tracking-wider text-[#EAB308] shadow-[0_0_15px_rgba(234,179,8,0.15)]">
-          <ShieldCheck size={14} />
-          <span>MAYAVI STUDIO SECURITY PROTOCOL // MMXXVI</span>
+        <div className="flex items-center space-x-1.5 sm:space-x-2 px-3 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-md border border-amber-400/30 font-mono text-[11px] sm:text-xs tracking-wider text-[#EAB308] shadow-[0_0_15px_rgba(234,179,8,0.15)] whitespace-nowrap">
+          <ShieldCheck size={14} className="shrink-0" />
+          <span className="sm:hidden">SECURITY // MMXXVI</span>
+          <span className="hidden sm:inline">MAYAVI STUDIO SECURITY PROTOCOL // MMXXVI</span>
         </div>
       </div>
 
@@ -187,7 +189,8 @@ export default function AdminLogin({ onLoginSuccess, onExit }: AdminLoginProps) 
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-white/50 hover:text-white transition-colors cursor-pointer"
+                aria-label={showPassword ? 'Hide passcode' : 'Show passcode'}
+                className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-white/50 hover:text-white transition-colors cursor-pointer"
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -229,9 +232,9 @@ export default function AdminLogin({ onLoginSuccess, onExit }: AdminLoginProps) 
       </div>
 
       {/* Footer System Telemetry */}
-      <div className="absolute bottom-6 font-mono text-xs text-white/50 tracking-wider uppercase flex items-center gap-3">
+      <div className="absolute bottom-4 inset-x-4 font-mono text-[11px] sm:text-xs text-white/50 tracking-wider uppercase flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
         <span>MAYAVI CORE ENGINE // VERSION 2.6.4</span>
-        <span className="text-white/20">|</span>
+        <span className="hidden sm:inline text-white/20">|</span>
         <span className="text-amber-400/80">ARRI ALEXA LF // 24 FPS</span>
       </div>
     </div>
